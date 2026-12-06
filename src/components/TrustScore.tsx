@@ -116,12 +116,18 @@ export const TrustScoreCard = ({
 
       <div className="mt-6 space-y-4">
         {result.factors.map((f) => {
-          const pct = f.max > 0 ? (f.score / f.max) * 100 : 0;
+          const pct = f.assessable === false
+  ? 0
+  : f.max > 0
+    ? (f.score / f.max) * 100
+    : 0;
           return (
             <div key={f.key}>
               <div className="flex items-center justify-between text-sm mb-1.5">
                 <span className="font-medium">{f.label}</span>
-                <span className="font-mono text-xs text-muted-foreground">{f.score}/{f.max}</span>
+                <span className="font-mono text-xs text-muted-foreground">
+  {f.assessable === false ? "Belum dinilai" : `${f.score}/${f.max}`}
+</span>
               </div>
               <div className="h-1.5 rounded-full bg-secondary overflow-hidden">
                 <motion.div

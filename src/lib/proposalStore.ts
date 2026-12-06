@@ -1,9 +1,17 @@
 // Lightweight global store for simulated proposal submission.
 // Persists to localStorage so Demo → Dashboard handoff works across navigation.
 
-export type ProposalStatus = "draft" | "education" | "live" | "funded";
+export type ProposalStatus =
+  | "draft"
+  | "education"
+  | "submitted"
+  | "live"
+  | "funded";
+
 
 export interface Proposal {
+  id: string;
+  applicantId?: string;
   businessName: string;
   category: string;
   description: string;
@@ -15,18 +23,31 @@ export interface Proposal {
   investors: number;
 }
 
+
 const KEY = "educhain.proposal.v1";
 
 const listeners = new Set<() => void>();
 
+
 export const getProposal = (): Proposal | null => {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Proposal) : null;
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw) as Partial<Proposal>;
+
+    // Migrasi proposal lama yang belum memiliki ID.
+    if (!parsed.id) {
+      parsed.id = crypto.randomUUID();
+      localStorage.setItem(KEY, JSON.stringify(parsed));
+    }
+
+    return parsed as Proposal;
   } catch {
     return null;
   }
 };
+
 
 export const setProposal = (p: Proposal | null) => {
   if (p) localStorage.setItem(KEY, JSON.stringify(p));

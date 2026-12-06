@@ -1,9 +1,10 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import {
   Award, GraduationCap, CheckCircle2, Lock, Sparkles, ShieldCheck,
-  CalendarDays, Hash, User, Copy, RotateCcw, ArrowRight,
+  CalendarDays, Hash, User, Copy, RotateCcw, ArrowRight, Download,
 } from "lucide-react";
 import {
   useCertification, issueCertification, revokeCertification,
@@ -53,12 +54,22 @@ const ModuleRow = ({ label, ok }: { label: string; ok: boolean }) => (
 );
 
 // Full certification module: claim flow + issued certificate card.
-export const CertificationCard = ({ defaultName = "" }: { defaultName?: string }) => {
-  const { cert, eligible, status } = useCertification();
+export const CertificationCard = ({
+  defaultName = "",
+  applicantId,
+}: {
+  defaultName?: string;
+  applicantId?: string;
+}) => {
+  const { cert, eligible, status } = useCertification(applicantId);
   const [name, setName] = useState(defaultName);
 
+  useEffect(() => {
+    setName(defaultName);
+  }, [defaultName]);
+
   const handleClaim = () => {
-    const issued = issueCertification(name || defaultName);
+    const issued = issueCertification(name || defaultName, applicantId);
     if (issued) {
       toast.success("Sertifikat diterbitkan!", {
         description: `${issued.id} · Certified EduChain Entrepreneur`,
@@ -72,6 +83,7 @@ export const CertificationCard = ({ defaultName = "" }: { defaultName?: string }
   if (cert) {
     return (
       <motion.div
+        id="certificate-print"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="relative glass rounded-3xl p-7 overflow-hidden border-primary/40"
@@ -110,7 +122,11 @@ export const CertificationCard = ({ defaultName = "" }: { defaultName?: string }
                 <Hash className="h-4 w-4 text-primary" /> Certificate ID
               </span>
               <button
-                onClick={() => { navigator.clipboard?.writeText(cert.id); toast.success("Certificate ID disalin"); }}
+                type="button"
+                onClick={() => {
+                  navigator.clipboard?.writeText(cert.id);
+                  toast.success("Certificate ID disalin");
+                }}
                 className="inline-flex items-center gap-1.5 font-mono text-sm text-primary hover:underline"
               >
                 {cert.id} <Copy className="h-3.5 w-3.5" />
@@ -123,12 +139,27 @@ export const CertificationCard = ({ defaultName = "" }: { defaultName?: string }
             <ModuleRow label="Modul Pemasaran Digital" ok={cert.marketing} />
           </div>
 
-          <button
-            onClick={() => { revokeCertification(); toast.info("Sertifikat di-reset (simulasi)."); }}
-            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-destructive transition-colors font-mono"
-          >
-            <RotateCcw className="h-3 w-3" /> Reset sertifikat
-          </button>
+          <div className="flex flex-wrap items-center gap-3 print:hidden">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
+            >
+              <Download className="h-4 w-4" />
+              Unduh Sertifikat PDF
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                revokeCertification(applicantId);
+                toast.info("Sertifikat di-reset (simulasi).");
+              }}
+              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-destructive transition-colors font-mono"
+            >
+              <RotateCcw className="h-3 w-3" /> Reset sertifikat
+            </button>
+          </div>
         </div>
       </motion.div>
     );

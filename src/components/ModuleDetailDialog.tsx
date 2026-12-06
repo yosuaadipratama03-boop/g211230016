@@ -121,28 +121,29 @@ export const ModuleDetailDialog = ({ module, open, onOpenChange, onTakeQuiz, onS
               />
             </div>
           </motion.section>
+{/* Action */}
+<motion.div variants={item} className="pt-1">
+  {module.quizId ? (
+    <button
+      type="button"
+      onClick={() => onTakeQuiz?.(module.quizId!)}
+      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-primary-glow px-6 py-3 text-sm font-semibold text-primary-foreground glow-mint hover:scale-[1.02] transition-transform"
+    >
+      <GraduationCap className="h-4 w-4" />
+      Take Quiz
+    </button>
+  ) : (
+    <button
+      type="button"
+      onClick={() => onStartLearning?.(module.id)}
+      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-primary-glow px-6 py-3 text-sm font-semibold text-primary-foreground glow-mint hover:scale-[1.02] transition-transform"
+    >
+      <PlayCircle className="h-4 w-4" />
+      {module.progress > 0 ? "Continue Learning" : "Start Learning"}
+    </button>
+  )}
+</motion.div>
 
-          {/* Action */}
-          <motion.div variants={item} className="pt-1">
-            {done && module.quizId ? (
-              <button
-                type="button"
-                onClick={() => onTakeQuiz?.(module.quizId!)}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-primary-glow px-6 py-3 text-sm font-semibold text-primary-foreground glow-mint hover:scale-[1.02] transition-transform"
-              >
-                <GraduationCap className="h-4 w-4" /> Take Quiz
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onStartLearning?.(module.id)}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-primary-glow px-6 py-3 text-sm font-semibold text-primary-foreground glow-mint hover:scale-[1.02] transition-transform"
-              >
-                <PlayCircle className="h-4 w-4" />
-                {module.progress > 0 ? "Continue Learning" : "Start Learning"}
-              </button>
-            )}
-          </motion.div>
         </motion.div>
       </DialogContent>
     </Dialog>

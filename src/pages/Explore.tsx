@@ -114,10 +114,10 @@ const Explore = () => {
       <header className="sticky top-0 z-40 glass border-b border-border">
         <div className="container mx-auto px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-6">
-            <Link to="/" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-              <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">Home</span>
-            </Link>
+            <Link to="/home" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
+  <ArrowLeft className="h-4 w-4" />
+  <span className="hidden sm:inline">Home</span>
+</Link>
             <div className="flex items-center gap-2">
               <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-primary-glow grid place-items-center">
                 <Link2 className="h-4 w-4 text-primary-foreground" strokeWidth={2.5} />

@@ -1,15 +1,16 @@
+
+import { useEffect, useState } from "react";
+
 // Education quiz data + localStorage-backed result tracking.
 // Each required learning module (finance, marketing) has a 5-question quiz.
 // Users must score >= PASSING_SCORE to unlock the funding stage.
 
-import { useEffect, useState } from "react";
-
-export const PASSING_SCORE = 80; // percent
+export const PASSING_SCORE = 70;
 
 export interface QuizQuestion {
   q: string;
   options: string[];
-  correct: number; // index into options
+  correct: number;
   explanation: string;
 }
 
@@ -20,6 +21,7 @@ export interface QuizDef {
   subtitle: string;
   questions: QuizQuestion[];
 }
+
 
 export const QUIZZES: QuizDef[] = [
   {
@@ -38,50 +40,55 @@ export const QUIZZES: QuizDef[] = [
         ],
         correct: 1,
         explanation:
-          "Arus kas memantau pergerakan uang masuk dan keluar sehingga bisnis tetap memiliki likuiditas untuk operasional.",
+          "Arus kas memantau uang masuk dan keluar agar bisnis tetap memiliki likuiditas.",
       },
       {
-        q: "Mengapa pemisahan keuangan pribadi dan bisnis itu penting?",
+        q: "Mengapa keuangan pribadi dan bisnis harus dipisahkan?",
         options: [
-          "Agar laporan keuangan akurat dan keputusan bisnis tepat",
+          "Agar laporan akurat dan keputusan bisnis tepat",
           "Agar pajak menjadi lebih mahal",
           "Supaya bisa membeli barang pribadi lebih banyak",
           "Tidak penting sama sekali",
         ],
         correct: 0,
         explanation:
-          "Memisahkan keuangan pribadi dan bisnis membuat laporan akurat dan memudahkan evaluasi profitabilitas usaha.",
+          "Pemisahan memudahkan pencatatan dan evaluasi kondisi usaha.",
       },
       {
-        q: "Apa yang dimaksud dengan margin keuntungan (profit margin)?",
+        q: "Apa yang dimaksud dengan profit margin?",
         options: [
           "Total biaya operasional",
           "Jumlah total penjualan",
-          "Persentase laba dari setiap penjualan",
+          "Persentase laba dari penjualan",
           "Jumlah utang perusahaan",
         ],
         correct: 2,
         explanation:
-          "Profit margin adalah persentase laba yang diperoleh dari setiap penjualan setelah dikurangi biaya.",
+          "Profit margin menunjukkan persentase laba terhadap penjualan.",
       },
       {
-        q: "Dana darurat bisnis sebaiknya cukup untuk menutup biaya operasional selama?",
-        options: ["1 hari", "3–6 bulan", "5 tahun", "Tidak perlu dana darurat"],
+        q: "Dana darurat bisnis idealnya dapat menutup biaya operasional selama?",
+        options: [
+          "1 hari",
+          "3–6 bulan",
+          "5 tahun",
+          "Tidak perlu dana darurat",
+        ],
         correct: 1,
         explanation:
-          "Idealnya dana darurat menutup 3–6 bulan biaya operasional untuk menghadapi kondisi tak terduga.",
+          "Dana darurat membantu usaha menghadapi kondisi tak terduga.",
       },
       {
-        q: "Apa manfaat pencatatan keuangan yang rapi bagi UMKM yang mencari pendanaan?",
+        q: "Apa manfaat pencatatan keuangan yang rapi bagi UMKM?",
         options: [
           "Membuat investor sulit percaya",
           "Tidak ada manfaatnya",
-          "Meningkatkan kepercayaan investor dan memudahkan akses modal",
-          "Hanya untuk pajak besar",
+          "Meningkatkan transparansi dan kepercayaan investor",
+          "Hanya untuk perusahaan besar",
         ],
         correct: 2,
         explanation:
-          "Catatan keuangan yang rapi meningkatkan transparansi dan kepercayaan investor sehingga memudahkan akses pendanaan.",
+          "Catatan keuangan membantu menunjukkan kondisi usaha kepada calon investor.",
       },
     ],
   },
@@ -92,55 +99,55 @@ export const QUIZZES: QuizDef[] = [
     subtitle: "Uji strategi pemasaran digital UMKM",
     questions: [
       {
-        q: "Apa tujuan utama dari target audience (audiens sasaran)?",
+        q: "Apa tujuan utama target audience?",
         options: [
           "Menjual ke semua orang tanpa fokus",
-          "Mengarahkan pesan pemasaran ke kelompok yang paling relevan",
-          "Menghabiskan anggaran iklan secepatnya",
+          "Mengarahkan pemasaran ke kelompok yang paling relevan",
+          "Menghabiskan anggaran iklan",
           "Menghindari pelanggan baru",
         ],
         correct: 1,
         explanation:
-          "Menentukan audiens sasaran membuat pesan pemasaran lebih relevan dan efisien secara biaya.",
+          "Audiens sasaran membuat pemasaran lebih relevan dan efisien.",
       },
       {
-        q: "Apa yang dimaksud dengan konversi (conversion) dalam pemasaran digital?",
+        q: "Apa arti konversi dalam pemasaran digital?",
         options: [
           "Jumlah pengikut media sosial",
-          "Pengunjung yang melakukan tindakan yang diinginkan, mis. membeli",
-          "Banyaknya gambar di website",
-          "Lama waktu loading halaman",
+          "Pengunjung melakukan tindakan yang diinginkan, misalnya membeli",
+          "Jumlah gambar di website",
+          "Lama loading halaman",
         ],
         correct: 1,
         explanation:
-          "Konversi terjadi saat pengunjung melakukan tindakan yang diinginkan seperti membeli atau mendaftar.",
+          "Konversi terjadi ketika pengguna melakukan tindakan yang ditargetkan.",
       },
       {
-        q: "Mengapa konten yang konsisten penting di media sosial?",
+        q: "Mengapa konten media sosial perlu konsisten?",
         options: [
-          "Agar algoritma dan audiens tetap terhubung dengan brand",
+          "Menjaga keterlibatan audiens dan pengenalan merek",
           "Agar akun cepat diblokir",
           "Supaya tidak perlu strategi",
-          "Tidak berpengaruh apa pun",
+          "Tidak berpengaruh",
         ],
         correct: 0,
         explanation:
-          "Konsistensi konten menjaga keterlibatan audiens dan membantu brand tetap diingat serta disukai algoritma.",
+          "Konsistensi membantu audiens mengenali merek dan mengikuti konten.",
       },
       {
-        q: "Apa keunggulan utama pemasaran digital dibanding pemasaran tradisional bagi UMKM?",
+        q: "Apa keunggulan pemasaran digital bagi UMKM?",
         options: [
-          "Selalu gratis tanpa biaya",
-          "Tidak bisa diukur hasilnya",
-          "Biaya lebih terjangkau dan hasil dapat diukur (terukur)",
+          "Selalu gratis",
+          "Tidak bisa diukur",
+          "Hasil relatif terjangkau dan dapat diukur",
           "Hanya untuk perusahaan besar",
         ],
         correct: 2,
         explanation:
-          "Pemasaran digital relatif terjangkau dan hasilnya dapat diukur secara real-time melalui data.",
+          "Kinerja pemasaran digital dapat diukur menggunakan data.",
       },
       {
-        q: "Apa fungsi call-to-action (CTA) dalam sebuah kampanye?",
+        q: "Apa fungsi call-to-action (CTA)?",
         options: [
           "Menghias halaman",
           "Mendorong audiens melakukan langkah berikutnya",
@@ -149,17 +156,155 @@ export const QUIZZES: QuizDef[] = [
         ],
         correct: 1,
         explanation:
-          "CTA mengarahkan audiens untuk mengambil tindakan, seperti 'Beli Sekarang' atau 'Daftar'.",
+          "CTA mendorong tindakan seperti membeli atau mendaftar.",
+      },
+    ],
+  },
+  {
+    id: "fundReporting",
+    moduleId: "fundReporting",
+    title: "Kuis Pelaporan Penggunaan Dana",
+    subtitle: "Uji pemahaman transparansi dana crowdfunding",
+    questions: [
+      {
+        q: "Apa tujuan utama laporan penggunaan dana crowdfunding?",
+        options: [
+          "Menyembunyikan pengeluaran usaha",
+          "Menunjukkan penggunaan dana secara transparan kepada investor",
+          "Menghapus catatan transaksi",
+          "Menghindari evaluasi usaha",
+        ],
+        correct: 1,
+        explanation:
+          "Laporan membantu investor mengetahui bagaimana dana digunakan.",
+      },
+      {
+        q: "Bukti apa yang paling tepat untuk mendukung pengeluaran bisnis?",
+        options: [
+          "Perkiraan tanpa catatan",
+          "Pesan lisan saja",
+          "Nota, kuitansi, atau bukti transaksi yang relevan",
+          "Unggahan yang tidak terkait",
+        ],
+        correct: 2,
+        explanation:
+          "Bukti transaksi membantu memverifikasi pengeluaran yang dilaporkan.",
+      },
+      {
+        q: "Jika realisasi penggunaan dana berbeda dari rencana, apa yang sebaiknya dilakukan?",
+        options: [
+          "Mengubah laporan tanpa penjelasan",
+          "Melaporkan perbedaan dan memberikan alasan serta bukti",
+          "Menghapus rencana awal",
+          "Tidak memberi tahu investor",
+        ],
+        correct: 1,
+        explanation:
+          "Perbedaan perlu dijelaskan agar laporan tetap transparan dan dapat dievaluasi.",
+      },
+      {
+        q: "Kapan laporan milestone sebaiknya diserahkan?",
+        options: [
+          "Setelah milestone selesai sesuai ketentuan proyek",
+          "Hanya ketika investor bertanya",
+          "Tidak perlu diserahkan",
+          "Sebelum pekerjaan dimulai tanpa pembaruan",
+        ],
+        correct: 0,
+        explanation:
+          "Laporan diserahkan sesuai jadwal dan persyaratan milestone proyek.",
+      },
+      {
+        q: "Apa yang sebaiknya dilakukan jika laporan penggunaan dana diminta revisi?",
+        options: [
+          "Mengabaikan permintaan",
+          "Menghapus seluruh bukti",
+          "Memperbaiki laporan berdasarkan masukan dan melampirkan bukti yang diperlukan",
+          "Mengirim laporan yang sama tanpa perubahan",
+        ],
+        correct: 2,
+        explanation:
+          "Revisi yang disertai bukti membantu proses verifikasi dan akuntabilitas.",
+      },
+    ],
+  },
+  {
+    id: "walletSecurity",
+    moduleId: "walletSecurity",
+    title: "Kuis Keamanan Wallet dan Transaksi Web3",
+    subtitle: "Uji pemahaman keamanan aset dan transaksi blockchain",
+    questions: [
+      {
+        q: "Apa yang harus dilakukan terhadap seed phrase wallet?",
+        options: [
+          "Membagikannya kepada admin",
+          "Menyimpannya secara rahasia dan aman",
+          "Mengunggahnya ke media sosial",
+          "Mengirimkannya kepada calon investor",
+        ],
+        correct: 1,
+        explanation:
+          "Seed phrase memberikan kendali atas wallet dan tidak boleh dibagikan.",
+      },
+      {
+        q: "Apa tindakan yang tepat ketika situs meminta seed phrase untuk menghubungkan wallet?",
+        options: [
+          "Langsung memasukkannya",
+          "Mengirimkannya melalui chat",
+          "Jangan memasukkannya dan periksa keaslian situs",
+          "Membagikannya kepada semua anggota tim",
+        ],
+        correct: 2,
+        explanation:
+          "Permintaan seed phrase merupakan tanda bahaya; koneksi wallet normal tidak memerlukan seed phrase.",
+      },
+      {
+        q: "Apa yang perlu diperiksa sebelum menandatangani transaksi blockchain?",
+        options: [
+          "Hanya warna tombol",
+          "Detail transaksi, alamat tujuan, jaringan, dan izin yang diminta",
+          "Jumlah pengikut situs",
+          "Nama file yang diunduh saja",
+        ],
+        correct: 1,
+        explanation:
+          "Memeriksa detail transaksi membantu menghindari kesalahan dan permintaan berbahaya.",
+      },
+      {
+        q: "Apa risiko menggunakan jaringan blockchain yang salah?",
+        options: [
+          "Transaksi pasti gratis",
+          "Saldo otomatis bertambah",
+          "Transaksi atau aset dapat tidak sampai ke tujuan yang diharapkan",
+          "Wallet menjadi kebal terhadap penipuan",
+        ],
+        correct: 2,
+        explanation:
+          "Pastikan jaringan sesuai dengan aplikasi dan alamat tujuan sebelum bertransaksi.",
+      },
+      {
+        q: "Apa yang sebaiknya dilakukan jika menerima permintaan tanda tangan yang tidak dipahami?",
+        options: [
+          "Menyetujuinya secepat mungkin",
+          "Meminjamkan wallet kepada pengirim",
+          "Mengabaikannya tanpa memeriksa apa pun",
+          "Jangan menyetujui sebelum memahami detail dan memverifikasi sumbernya",
+        ],
+        correct: 3,
+        explanation:
+          "Jangan menandatangani transaksi atau izin yang tidak dipahami atau belum diverifikasi.",
       },
     ],
   },
 ];
 
-export const getQuizById = (id: string) => QUIZZES.find((q) => q.id === id);
+
+export const getQuizById = (id: string) =>
+  QUIZZES.find((quiz) => quiz.id === id);
 
 export interface QuizResult {
   quizId: string;
-  score: number; // percent
+  score: number;
   correctCount: number;
   total: number;
   passed: boolean;
@@ -173,6 +318,15 @@ export type QuizResults = Record<string, QuizResult>;
 const KEY = "educhain.quiz.v1";
 const listeners = new Set<() => void>();
 
+// Beri tahu hook pada tab yang sama bahwa hasil kuis telah berubah.
+const notifyQuizUpdated = () => {
+  listeners.forEach((listener) => listener());
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("educhain:quiz-updated"));
+  }
+};
+
 export const getQuizResults = (): QuizResults => {
   try {
     const raw = localStorage.getItem(KEY);
@@ -182,23 +336,33 @@ export const getQuizResults = (): QuizResults => {
   }
 };
 
-export const getQuizResult = (id: string): QuizResult | undefined =>
-  getQuizResults()[id];
+export const getQuizResult = (
+  id: string,
+): QuizResult | undefined => getQuizResults()[id];
 
 export const saveQuizResult = (
   quizId: string,
   answers: number[],
 ): QuizResult => {
   const quiz = getQuizById(quizId);
-  if (!quiz) throw new Error("Quiz not found: " + quizId);
+
+  if (!quiz) {
+    throw new Error("Quiz not found: " + quizId);
+  }
+
   const correctCount = quiz.questions.reduce(
-    (acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0),
+    (count, question, index) =>
+      count + (answers[index] === question.correct ? 1 : 0),
     0,
   );
+
   const total = quiz.questions.length;
-  const score = Math.round((correctCount / total) * 100);
-  const prev = getQuizResults();
-  const attempts = (prev[quizId]?.attempts ?? 0) + 1;
+  const score =
+    total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+  const previousResults = getQuizResults();
+  const attempts = (previousResults[quizId]?.attempts ?? 0) + 1;
+
   const result: QuizResult = {
     quizId,
     score,
@@ -209,41 +373,90 @@ export const saveQuizResult = (
     answers,
     completedAt: Date.now(),
   };
-  const next = { ...prev, [quizId]: result };
-  localStorage.setItem(KEY, JSON.stringify(next));
-  listeners.forEach((fn) => fn());
+
+  const nextResults = {
+    ...previousResults,
+    [quizId]: result,
+  };
+
+  localStorage.setItem(KEY, JSON.stringify(nextResults));
+  notifyQuizUpdated();
+
   return result;
 };
 
 export const resetQuiz = (quizId: string) => {
-  const next = getQuizResults();
-  delete next[quizId];
-  localStorage.setItem(KEY, JSON.stringify(next));
-  listeners.forEach((fn) => fn());
+  const nextResults = getQuizResults();
+  delete nextResults[quizId];
+
+  localStorage.setItem(KEY, JSON.stringify(nextResults));
+  notifyQuizUpdated();
 };
 
-// Are all required-module quizzes passed for the given selected module ids?
-export const requiredQuizzesPassed = (moduleIds: string[]): boolean => {
+// Periksa kelulusan semua kuis wajib sesuai modul yang dipilih.
+export const requiredQuizzesPassed = (
+  moduleIds: string[],
+): boolean => {
   const results = getQuizResults();
-  const required = QUIZZES.filter((q) => moduleIds.includes(q.moduleId));
-  if (required.length === 0) return true;
-  return required.every((q) => results[q.id]?.passed);
+
+  const requiredQuizzes = QUIZZES.filter((quiz) =>
+    moduleIds.includes(quiz.moduleId),
+  );
+
+  if (requiredQuizzes.length === 0) {
+    return true;
+  }
+
+  return requiredQuizzes.every(
+    (quiz) => results[quiz.id]?.passed === true,
+  );
 };
 
-const subscribe = (fn: () => void) => {
-  listeners.add(fn);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) fn();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === KEY || event.key === null) {
+      listener();
+    }
   };
+
   window.addEventListener("storage", onStorage);
+
   return () => {
-    listeners.delete(fn);
+    listeners.delete(listener);
     window.removeEventListener("storage", onStorage);
   };
 };
 
 export const useQuizResults = (): QuizResults => {
-  const [results, setResults] = useState<QuizResults>(() => getQuizResults());
-  useEffect(() => subscribe(() => setResults(getQuizResults())), []);
+  const [results, setResults] = useState<QuizResults>(
+    () => getQuizResults(),
+  );
+
+  useEffect(() => {
+    const refreshResults = () => {
+      setResults(getQuizResults());
+    };
+
+    const unsubscribe = subscribe(refreshResults);
+
+    // Sinkronisasi perubahan kuis di tab yang sama.
+    window.addEventListener(
+      "educhain:quiz-updated",
+      refreshResults,
+    );
+
+    refreshResults();
+
+    return () => {
+      unsubscribe();
+      window.removeEventListener(
+        "educhain:quiz-updated",
+        refreshResults,
+      );
+    };
+  }, []);
+
   return results;
 };

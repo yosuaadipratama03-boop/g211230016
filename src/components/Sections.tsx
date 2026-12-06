@@ -378,7 +378,7 @@ const RoleDialog = ({
       </ul>
       <Link
         to={primary.to}
-        onClick={() => toast.success("Selamat datang di EduChain UMKM!", { description: "Membuka dashboard simulasi..." })}
+        onClick={() => toast.success("Selamat datang di EduChain UMKM!", { description: "Membuka formulir pendaftaran UMKM..." })}
         className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-primary-glow px-6 py-3 font-semibold text-primary-foreground glow-mint hover:scale-[1.02] transition-transform"
       >
         {primary.label} <ArrowRight className="h-4 w-4" />
@@ -416,7 +416,7 @@ export const CTA = () => (
               "Ajukan proposal pendanaan dengan smart contract milestone",
               "Pantau realisasi dana real-time dari dashboard",
             ]}
-            primary={{ label: "Buka Dashboard UMKM", to: "/dashboard" }}
+            primary={{ label: "Mulai Pendaftaran UMKM", to: "/register" }}
           />
           <RoleDialog
             trigger={

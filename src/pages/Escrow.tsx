@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   useAccount, useReadContract, useReadContracts, useSwitchChain,
   useWaitForTransactionReceipt, useWriteContract,
@@ -69,9 +69,23 @@ const Escrow = () => {
   const canWrite = !!ESCROW_ADDRESS && isConnected && !wrongNetwork;
   const base = { address: ESCROW_ADDRESS!, abi: escrowAbi, chainId: CONTRACT_CHAIN_ID } as const;
 
-  const count = useReadContract({ ...base, functionName: "projectCount", query: { enabled: !!ESCROW_ADDRESS } });
-  const [pid, setPid] = useState("1");
-  const pidN = BigInt(/^\d+$/.test(pid) ? pid : "0");
+  const count = useReadContract({
+  ...base,
+  functionName: "projectCount",
+  query: { enabled: !!ESCROW_ADDRESS },
+});
+
+const [searchParams] = useSearchParams();
+
+const initialProjectId = searchParams.get("projectId") ?? "1";
+
+const [pid, setPid] = useState(() =>
+  /^\d+$/.test(initialProjectId) && Number(initialProjectId) > 0
+    ? initialProjectId
+    : "1"
+);
+
+const pidN = BigInt(/^\d+$/.test(pid) ? pid : "0");
   const project = useReadContract({ ...base, functionName: "getProject", args: [pidN], query: { enabled: !!ESCROW_ADDRESS && pidN > 0n } });
   const contribution = useReadContract({ ...base, functionName: "getInvestorContribution", args: [pidN, address!], query: { enabled: !!ESCROW_ADDRESS && !!address && pidN > 0n } });
   const verifierRole = useReadContract({ ...base, functionName: "VERIFIER_ROLE", query: { enabled: !!ESCROW_ADDRESS } });

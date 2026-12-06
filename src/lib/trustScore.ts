@@ -11,9 +11,10 @@ export type TrustLevel = "Excellent" | "Good" | "Average" | "Low";
 export interface TrustFactor {
   key: string;
   label: string;
-  score: number; // points earned
-  max: number; // points possible
+  score: number;
+  max: number;
   detail: string;
+  assessable?: boolean;
 }
 
 export interface TrustResult {

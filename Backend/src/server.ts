@@ -77,7 +77,7 @@ interface LegalVerificationRecord {
   history?: LegalVerificationHistoryEntry[];
 }
 
-const dataDir = join(process.cwd(), "data");
+const dataDir = process.env.DATA_DIR || join(process.cwd(), "data");
 const dataFile = join(dataDir, "legal-verifications.json");
 
 let legalRecords: Record<string, LegalVerificationRecord> = {};

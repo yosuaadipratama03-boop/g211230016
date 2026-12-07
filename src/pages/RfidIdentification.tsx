@@ -38,10 +38,9 @@ const RfidIdentification = () => {
     setIsError(false);
 
     try {
-      const apiBase = (
-        import.meta.env.VITE_API_BASE_URL ||
-        `${window.location.protocol}//${window.location.hostname}:3001`
-      ).replace(/\/+$/, "");
+     const apiBase = (
+  import.meta.env.VITE_API_BASE_URL || ""
+).replace(/\/+$/, "");
 
       const response = await fetch(
         `${apiBase}/api/rfid-cards/${encodeURIComponent(uid)}`

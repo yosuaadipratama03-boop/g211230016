@@ -440,6 +440,7 @@ export const CTA = () => (
   </Section>
 );
 
+
 export const Footer = () => (
   <footer className="border-t border-border py-12 mt-12">
     <div className="container mx-auto px-6 flex flex-col items-center text-center gap-2">
@@ -447,7 +448,18 @@ export const Footer = () => (
       <div className="text-sm text-muted-foreground max-w-xl leading-relaxed">
         Ekosistem Smart Economy berbasis Web3 untuk crowdfunding, edukasi, dan digitalisasi UMKM.
       </div>
-      <div className="text-xs text-muted-foreground/70 font-mono">© 2026 · Built on-chain for the next billion entrepreneurs.</div>
+      <div className="text-xs text-muted-foreground/70 font-mono">
+        © 2026 · Built on-chain for the next billion entrepreneurs.
+      </div>
+
+      <Link
+        to="/admin"
+        className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground/60 hover:text-primary transition-colors"
+      >
+        <Shield className="h-3.5 w-3.5" />
+        Login Admin
+      </Link>
     </div>
   </footer>
 );
+

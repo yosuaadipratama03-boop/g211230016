@@ -4,8 +4,7 @@
 // bertanda tangan yang disimpan di sessionStorage (hilang saat tab ditutup).
 
 const API_BASE_URL = (
-  import.meta.env.VITE_TRUST_SCORE_API_URL ||
-  `${window.location.protocol}//${window.location.hostname}:3001`
+  import.meta.env.VITE_TRUST_SCORE_API_URL || ""
 ).replace(/\/+$/, "");
 
 const SESSION_KEY = "educhain.admin.session.v1";

@@ -52,8 +52,7 @@ interface BackendQuizResponse {
 }
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  `${window.location.protocol}//${window.location.hostname}:3001`;
+  import.meta.env.VITE_API_BASE_URL || "";
 
 const REQUIRED_QUIZZES = ["finance", "marketing"];
 

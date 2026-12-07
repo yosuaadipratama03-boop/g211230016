@@ -270,11 +270,10 @@ useEffect(() => {
   let cancelled = false;
 
   const loadBackendProposal = async () => {
-    try {
-      const apiBase = (
-        import.meta.env.VITE_API_BASE_URL ||
-        `${window.location.protocol}//${window.location.hostname}:3001`
-      ).replace(/\/+$/, "");
+  try {
+    const apiBase = (
+      import.meta.env.VITE_API_BASE_URL || ""
+    ).replace(/\/+$/, "");
 
       const response = await fetch(
         `${apiBase}/api/proposals/${encodeURIComponent(applicantId)}`
@@ -407,9 +406,8 @@ useEffect(() => {
 
     try {
       const apiBase = (
-        import.meta.env.VITE_API_BASE_URL ||
-        `${window.location.protocol}//${window.location.hostname}:3001`
-      ).replace(/\/+$/, "");
+  import.meta.env.VITE_API_BASE_URL || ""
+).replace(/\/+$/, "");
 
       const response = await fetch(
         `${apiBase}/api/rfid-cards/${encodeURIComponent(uid)}`
@@ -517,8 +515,7 @@ console.log("[EDIT DEBUG] Tombol simpan dijalankan", {
 
   try {
     const apiBaseUrl = (
-      import.meta.env.VITE_API_BASE_URL ||
-      `${window.location.protocol}//${window.location.hostname}:3001`
+  import.meta.env.VITE_API_BASE_URL || ""
 ).replace(/\/$/, "");
 console.log("[EDIT DEBUG] Mengirim PUT ke:",
   `${apiBaseUrl}/api/proposals/${encodeURIComponent(proposal.id)}`

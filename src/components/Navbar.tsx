@@ -120,7 +120,7 @@ export const Navbar = () => {
           <Link to="/escrow" className="hover:text-foreground transition-colors">Escrow</Link>
         </li>
       </ul>
-      <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
           <button className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-transform hover:scale-105 ${wrongNetwork ? "bg-destructive text-destructive-foreground" : "bg-gradient-to-r from-primary to-primary-glow text-primary-foreground glow-mint"}`}>
             {isConnected
